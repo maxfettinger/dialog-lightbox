@@ -121,12 +121,17 @@
     rgb(255 255 255 / 0.25);
 }
 
-/* Zoom only on photos; a tap on a photo hides the controls */
+/* Zoom only on photos */
 .box[data-dlb-type="video"] [data-dlb-zoom] {
   display: none;
 }
 
-.box[data-dlb-ui-hidden] :is(.box-bar, .box-side, .box-caption) {
+/* The controls fade out after a tap on a photo, and while it zooms open or closed or is dragged down */
+.box :is(.box-bar, .box-side, .box-caption) {
+  transition: opacity 0.15s;
+}
+
+.box:is([data-dlb-ui-hidden], [data-dlb-animating]) :is(.box-bar, .box-side, .box-caption) {
   opacity: 0;
   pointer-events: none;
 }

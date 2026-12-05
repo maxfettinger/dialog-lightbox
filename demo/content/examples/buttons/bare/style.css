@@ -1,0 +1,23 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.row img {
+  display: block;
+  width: auto;
+  height: 7rem;
+}
+
+.bare {
+  background: transparent;
+}
+
+.bare::backdrop {
+  background: rgb(10 10 12 / calc(var(--dlb-opacity) * 0.94));
+}
+
+.bare [data-dlb-viewport] {
+  padding: 1rem;
+}

@@ -51,6 +51,16 @@ dialog[data-dlb]::backdrop {
   padding: 3.5rem 0 5.5rem;
 }
 
+/* The buttons fade out after a tap on a photo, and while it zooms open or closed or is dragged down */
+dialog[data-dlb] > :not([data-dlb-viewport]) {
+  transition: opacity 0.15s;
+}
+
+dialog:is([data-dlb-ui-hidden], [data-dlb-animating]) > :not([data-dlb-viewport]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 [data-dlb-progress] {
   height: 3px;
   background:
@@ -71,4 +81,5 @@ dialog[data-dlb]::backdrop {
 }
 ```
 
-The [shared dialog](../../../examples/) of the examples has a complete stylesheet.
+The [shared dialog](../../../examples/) of the examples has a complete stylesheet, and the
+[buttons example](../../../examples/buttons/) one with icons.

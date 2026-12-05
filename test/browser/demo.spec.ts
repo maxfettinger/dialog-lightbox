@@ -56,6 +56,66 @@ test("the API example opens the last photo and logs the events", async ({ page }
   await expect(page.locator(".log")).toContainText("open   slide 3 of 3");
 });
 
+test("the shared dialog hides its buttons as soon as a drag down starts", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".try a").first().click();
+  await expect(page.locator("dialog.box")).not.toHaveAttribute("data-dlb-animating");
+  await expect(page.locator(".box-bar")).toHaveCSS("opacity", "1");
+  // A finger pressing on the photo and moving down a little, still held
+  await page.evaluate(async () => {
+    const viewport = document.querySelector("dialog.box [data-dlb-viewport]") as HTMLElement;
+    const { x, y } = viewport.getBoundingClientRect();
+    const at = (type: string, dy: number): void => {
+      viewport.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 7,
+          pointerType: "touch",
+          isPrimary: true,
+          clientX: x + innerWidth / 2,
+          clientY: y + innerHeight / 2 + dy,
+          buttons: 1,
+          bubbles: true,
+        }),
+      );
+    };
+    at("pointerdown", 0);
+    for (let dy = 10; dy <= 60; dy += 10) {
+      await new Promise((resolve) => setTimeout(resolve, 16));
+      at("pointermove", dy);
+    }
+  });
+  await expect(page.locator(".box-bar")).toHaveCSS("opacity", "0");
+  await expect(page.locator(".box-caption")).toHaveCSS("opacity", "0");
+});
+
+test("the buttons example has icon buttons that follow the video's state", async ({ page }) => {
+  const errors = noErrors(page);
+  await page.goto("/examples/buttons/");
+  await page.locator("#iconic a").last().click();
+  const dialog = page.locator("dialog.icons");
+  await expect(dialog).toHaveAttribute("open", "");
+  await expect(dialog.locator("[data-dlb-close] svg")).toBeVisible();
+  const play = dialog.locator("[data-dlb-current] [data-dlb-play]");
+  await expect(play.locator(".icon-pause")).toBeVisible();
+  await play.click();
+  await expect(dialog).toHaveAttribute("data-dlb-paused", "");
+  await expect(play.locator(".icon-play")).toBeVisible();
+  await expect(play.locator(".icon-pause")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("the buttons example also has a dialog without buttons", async ({ page }) => {
+  const errors = noErrors(page);
+  await page.goto("/examples/buttons/");
+  await page.locator("#bare a").first().click();
+  const dialog = page.locator("dialog.bare");
+  await expect(dialog).toHaveAttribute("open", "");
+  await expect(dialog.locator("button")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toHaveAttribute("open");
+  expect(errors).toEqual([]);
+});
+
 test("an example's code is labelled and imports the package by name", async ({ page }) => {
   await page.goto("/examples/cropped/");
   await expect(page.locator(".code figcaption span").first()).toHaveText("example.html");
