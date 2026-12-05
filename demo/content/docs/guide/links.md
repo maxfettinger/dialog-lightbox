@@ -19,7 +19,7 @@ The slides follow the order of the `<a href>` elements. A link's first `<img>` i
 | Attribute | |
 |---|---|
 | `href` | The large image or the video file |
-| `data-dlb-type="video"` | A video; the thumbnail is its poster and should be its first frame |
+| `data-dlb-type="video"` | A video. The thumbnail is its poster and shows until it plays, so make it the first frame, or the picture jumps when playback starts |
 | `data-dlb-width`, `data-dlb-height` | Native size, if you have it, so the box can open and zoom at once. Without them the thumbnail's aspect ratio is used |
 | `data-dlb-id` | A stable id for `#dlb=` links. Without it the id is `<gallery id>-<number>` |
 | `data-dlb-noaudio` | The video has no sound; the mute button is disabled |

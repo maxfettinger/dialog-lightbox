@@ -19,8 +19,8 @@ box.on("change", (slide) => {
 
 | Option | Default | |
 |---|---|---|
-| `gallery` | | Element whose links are the slides |
-| `dialog` | | Your `<dialog>` |
+| `gallery` | | Element whose `<a href>` links are the slides, in order |
+| `dialog` | | Your `<dialog>`; several galleries can share one |
 | `loop` | `false` | After the last slide comes the first |
 | `history` | `true` | The back button closes the box, and `#dlb=<id>` opens a slide |
 
@@ -31,8 +31,9 @@ box.on("change", (slide) => {
 | `open(index = 0)`, `close()` | Open on a slide, or close |
 | `next()`, `prev()`, `goTo(index)` | Move while open |
 | `current`, `count` | The current slide (`null` while closed) and the number of slides |
-| `video` | The one `<video>` element |
-| `on(event, handler)` | `"open"`, `"change"` or `"close"`; returns a function that removes the handler. `change` also fires right after `open` |
+| `video` | The one `<video>` element, to configure it or to build your own player on it |
+| `on(event, handler)` | `"open"`, `"change"` or `"close"`; returns a function that removes the handler |
 | `destroy()` | Closes without animation and removes every listener. The last lightbox of a dialog also removes the attributes and text it wrote there |
 
-A slide is `{ index, id, type, link }`, where `link` is the thumbnail's `<a>`.
+A slide is `{ index, id, type, link }`, where `type` is `"image"` or `"video"` and `link` is the thumbnail's `<a>`.
+`change` also fires once right after `open`, which makes it the place for captions.

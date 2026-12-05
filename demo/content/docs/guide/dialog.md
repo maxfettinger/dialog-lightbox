@@ -4,7 +4,7 @@ weight: 2
 lead: "One dialog serves every gallery on a page."
 ---
 
-Only the viewport is required; leave out any part you don't need, and gestures and keys still work.
+Only the viewport is required. Leave out any part you don't need; gestures and keys still work.
 
 ## Markup
 
@@ -33,8 +33,9 @@ Only the viewport is required; leave out any part you don't need, and gestures a
 | `[data-dlb-close]`, `[data-dlb-prev]`, `[data-dlb-next]`, `[data-dlb-zoom]` | Buttons; disabled where they can't act |
 | `[data-dlb-counter]`, `[data-dlb-total]` | The counter gets the slide's number, "3", and the total gets the number of slides, "16" |
 | `[data-dlb-play]`, `[data-dlb-mute]` | Video buttons. `aria-pressed` is true while playing or muted, so label them "Play" and "Sound off" |
-| `[data-dlb-fullscreen]` | Opens the video in the browser's own fullscreen player, which is Apple's player on iPhone. Disabled on photos |
+| `[data-dlb-fullscreen]` | Opens the video in the browser's own fullscreen player with native controls, which is Apple's player on iPhone. Time, pause and sound carry over both ways. Disabled on photos |
 | `[data-dlb-progress]` | Gets `--dlb-progress` from 0 to 1 while a video plays |
-| `<template data-dlb-overlay>` | Copied over each slide's photo or video as `<div data-dlb-overlay>`, so what's inside moves, swipes and shrinks with the media. `="video"` or `="image"` limits it to one type |
+| `<template data-dlb-overlay>` | Copied over each slide's photo or video as `<div data-dlb-overlay>`, which covers exactly the media and moves, swipes and shrinks with it. `="video"` or `="image"` limits it to one type, and you can have one template of each |
 
-Buttons and progress bars work in the dialog and inside an overlay alike.
+Buttons and progress bars work in the dialog and inside an overlay alike. The library's CSS fades an overlay out while
+the media zoom from or to the thumbnail, are dragged down or are zoomed in.

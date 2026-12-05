@@ -58,6 +58,8 @@ import "dialog-lightbox/dialog-lightbox.css";
 lightbox({ gallery: document.querySelector(".gallery"), dialog: document.querySelector("dialog") });
 ```
 
+Importing the CSS from JavaScript needs a bundler. Without one, use the `<link>` and the full URL from the CDN tab.
+
 {{< callout >}}
 The [examples](../../examples/) show one feature each, running live next to their code.
 {{< /callout >}}
