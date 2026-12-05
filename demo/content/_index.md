@@ -1,7 +1,6 @@
 ---
 title: dialog-lightbox
-lead: A lightbox on the native `<dialog>`. Swipe, zoom and video for the photos you link to. It adds the behaviour; your markup and CSS decide how it looks.
-facts: ["9.6 kB gzip", "0 dependencies", "TypeScript", "MIT", "Baseline 2024"]
+lead: dialog-lightbox is a lightweight lightbox on the native `<dialog>`, about 9.6 kB gzipped with no dependencies. It shows the photos and videos you link to, with swipe and zoom, and the markup and CSS stay yours.
 install: npm install dialog-lightbox
 actions:
   - { label: Get started, url: docs/getting-started/ }
@@ -23,8 +22,10 @@ the back button.
 - Swipe or drag between slides, drag down to close, click or double-tap to zoom, drag to pan.
 - Plays short videos muted and inline, with your own play, sound and fullscreen buttons.
 - The back button closes it, and a `#dlb=<id>` link opens a slide.
-- It's a real modal dialog: focus stays inside, Escape closes it, the page behind is inert.
-- No look of its own. You write the buttons and the CSS; the library reports its state as attributes.
+- It's a modal dialog: focus stays inside, Escape closes it, and the page behind is inert.
+- It has no look of its own. You write the buttons and the CSS, and the library reports its state as attributes.
+
+It comes with TypeScript types, runs in Baseline 2024 browsers and is MIT licensed.
 
 The [examples](examples/) show one feature each, running live next to their code. The [docs](docs/) list every
 attribute, option and state.

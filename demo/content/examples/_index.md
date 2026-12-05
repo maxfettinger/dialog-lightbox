@@ -4,8 +4,8 @@ weight: 20
 lead: One feature per example, each running live with only the code it needs.
 ---
 
-Every example on these pages runs on the page, and below it are exactly the files that run: `example.html`, and where
-needed `style.css` and `script.js`. The scripts import `dialog-lightbox` as you would after `npm install`.
+Each example runs live, and below it are exactly the files it runs: `example.html`, and where needed `style.css` and
+`script.js`. The scripts import `dialog-lightbox` as you would after `npm install`.
 
 ## The dialog
 
